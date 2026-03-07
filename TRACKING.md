@@ -2,22 +2,23 @@
 
 ## 变更日志
 
-### 2026-03-07
+### 2026-03-07 (更新)
+- ✅ 统一为单一 skills 目录
+- ✅ 移除 claude-skills 和 codex-skills 分离
+- ✅ 简化同步脚本为 sync-skills.sh
+- ✅ 更新索引生成器支持统一目录
+- ✅ 更新所有文档
+
+### 2026-03-07 (初始)
 - ✅ 初始化仓库
-- ✅ 创建同步脚本（sync-skills-simple.sh）
-- ✅ 创建索引生成器（generate-index.py）
-- ✅ 同步 4 个 Claude skills
-  - agent-browser
-  - command-guide
-  - desktop-control-linux-x11
-  - frontend-debugging
+- ✅ 创建同步脚本
+- ✅ 创建索引生成器
+- ✅ 同步 4 个 skills
 - ✅ 生成 SKILLS_INDEX.md
-- ✅ 创建 README.md 和 .gitignore
 
 ## 待办事项
 
-- [ ] 添加 Codex skills 支持
-- [ ] 创建 skills 使用统计
+- [ ] 添加 skills 使用统计
 - [ ] 添加 skills 依赖关系图
 - [ ] 创建 skills 测试框架
 - [ ] 添加 CI/CD 自动同步
@@ -31,11 +32,6 @@
 ### 开发辅助
 - **command-guide**: 命令指南
 - **frontend-debugging**: 前端调试
-
-### 计划添加
-- 后端开发 skills
-- 测试自动化 skills
-- 部署运维 skills
 
 ## 使用频率统计
 
@@ -52,9 +48,9 @@
 
 ### 添加新 Skill
 
-1. 在 `~/.claude/skills/` 创建新目录
+1. 在源目录创建新 skill
 2. 添加 `SKILL.md` 文件（必须包含 frontmatter）
-3. 运行 `./sync-skills-simple.sh` 同步
+3. 运行 `./sync-skills.sh` 同步
 4. 提交到 Git
 
 ### Skill 文件结构

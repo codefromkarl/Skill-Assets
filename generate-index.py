@@ -7,8 +7,7 @@ from pathlib import Path
 from datetime import datetime
 
 REPO_ROOT = Path(__file__).parent
-CLAUDE_SKILLS = REPO_ROOT / "claude-skills"
-CODEX_SKILLS = REPO_ROOT / "codex-skills"
+SKILLS_DIR = REPO_ROOT / "skills"
 INDEX_FILE = REPO_ROOT / "SKILLS_INDEX.md"
 
 
@@ -43,11 +42,11 @@ def generate_index():
     lines.append("本文档列出所有已同步的 skills，包括其描述、触发条件和主要功能。\n")
     lines.append("\n---\n")
 
-    # Claude Skills
-    lines.append("\n## Claude Skills\n\n")
+    # 所有 Skills
+    lines.append("\n## Skills 列表\n\n")
 
-    if CLAUDE_SKILLS.exists():
-        skill_dirs = sorted([d for d in CLAUDE_SKILLS.iterdir() if d.is_dir()])
+    if SKILLS_DIR.exists():
+        skill_dirs = sorted([d for d in SKILLS_DIR.iterdir() if d.is_dir()])
         for idx, skill_dir in enumerate(skill_dirs, 1):
             skill_name = skill_dir.name
             skill_file = skill_dir / "SKILL.md"
@@ -57,52 +56,23 @@ def generate_index():
 
                 description = extract_description(skill_file)
                 lines.append(f"**描述**: {description}\n\n")
-                lines.append(f"**路径**: `claude-skills/{skill_name}/`\n\n")
+                lines.append(f"**路径**: `skills/{skill_name}/`\n\n")
 
                 file_count = count_files(skill_dir)
                 lines.append(f"**文件数**: {file_count}\n\n")
                 lines.append("---\n\n")
 
-        print(f"✓ 已索引 {len(skill_dirs)} 个 Claude skills")
-
-    # Codex Skills
-    lines.append("\n## Codex Skills\n\n")
-
-    if CODEX_SKILLS.exists() and any(CODEX_SKILLS.iterdir()):
-        skill_dirs = sorted([d for d in CODEX_SKILLS.iterdir() if d.is_dir()])
-        for idx, skill_dir in enumerate(skill_dirs, 1):
-            skill_name = skill_dir.name
-            skill_file = skill_dir / "SKILL.md"
-
-            if skill_file.exists():
-                lines.append(f"### {idx}. {skill_name}\n\n")
-
-                description = extract_description(skill_file)
-                lines.append(f"**描述**: {description}\n\n")
-                lines.append(f"**路径**: `codex-skills/{skill_name}/`\n\n")
-
-                file_count = count_files(skill_dir)
-                lines.append(f"**文件数**: {file_count}\n\n")
-                lines.append("---\n\n")
-
-        print(f"✓ 已索引 {len(skill_dirs)} 个 Codex skills")
+        print(f"✓ 已索引 {len(skill_dirs)} 个 skills")
     else:
-        lines.append("暂无 Codex skills\n\n")
+        lines.append("暂无 skills\n\n")
 
     # 统计信息
     lines.append("\n## 统计信息\n\n")
 
-    claude_count = len([d for d in CLAUDE_SKILLS.iterdir() if d.is_dir()]) if CLAUDE_SKILLS.exists() else 0
-    codex_count = len([d for d in CODEX_SKILLS.iterdir() if d.is_dir()]) if CODEX_SKILLS.exists() else 0
+    skill_count = len([d for d in SKILLS_DIR.iterdir() if d.is_dir()]) if SKILLS_DIR.exists() else 0
+    total_files = sum(1 for _ in SKILLS_DIR.rglob('*') if _.is_file()) if SKILLS_DIR.exists() else 0
 
-    total_files = 0
-    if CLAUDE_SKILLS.exists():
-        total_files += sum(1 for _ in CLAUDE_SKILLS.rglob('*') if _.is_file())
-    if CODEX_SKILLS.exists():
-        total_files += sum(1 for _ in CODEX_SKILLS.rglob('*') if _.is_file())
-
-    lines.append(f"- **Claude Skills 总数**: {claude_count}\n")
-    lines.append(f"- **Codex Skills 总数**: {codex_count}\n")
+    lines.append(f"- **Skills 总数**: {skill_count}\n")
     lines.append(f"- **总文件数**: {total_files}\n")
 
     # 写入文件
