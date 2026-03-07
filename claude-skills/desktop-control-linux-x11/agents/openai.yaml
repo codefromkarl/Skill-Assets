@@ -1,0 +1,4 @@
+interface:
+  display_name: "Computer Use Linux X11"
+  short_description: "Linux/X11 computer-use workflow and debugging"
+  default_prompt: "Use when tasks require GPT-driven Linux/X11 mouse-keyboard control, computer tool execution loops, or diagnosis of focus, scroll, clipboard, and upload issues in desktop automation."
