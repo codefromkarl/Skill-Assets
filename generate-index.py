@@ -47,19 +47,16 @@ def generate_index():
 
     if SKILLS_DIR.exists():
         skill_dirs = sorted([d for d in SKILLS_DIR.iterdir() if d.is_dir()])
-        for idx, skill_dir in enumerate(skill_dirs, 1):
+        for skill_dir in skill_dirs:
             skill_name = skill_dir.name
             skill_file = skill_dir / "SKILL.md"
 
             if skill_file.exists():
-                lines.append(f"### {idx}. {skill_name}\n\n")
+                lines.append(f"### {skill_name}\n\n")
 
                 description = extract_description(skill_file)
-                lines.append(f"**描述**: {description}\n\n")
+                lines.append(f"{description}\n\n")
                 lines.append(f"**路径**: `skills/{skill_name}/`\n\n")
-
-                file_count = count_files(skill_dir)
-                lines.append(f"**文件数**: {file_count}\n\n")
                 lines.append("---\n\n")
 
         print(f"✓ 已索引 {len(skill_dirs)} 个 skills")
