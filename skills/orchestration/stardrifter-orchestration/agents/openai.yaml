@@ -1,4 +1,0 @@
-interface:
-  display_name: "Stardrifter Orchestration"
-  short_description: "检查和操作 PostgreSQL 编排控制面的工作流与任务推进状态"
-  default_prompt: "使用 $stardrifter-orchestration 检查控制面数据库、解释编排工作流，或排查 supervisor/story/worker 的阻塞与推进状态。"

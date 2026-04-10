@@ -25,16 +25,6 @@ skills/
 │   ├── frontend-debugging/
 │   ├── frontend-logic-design/
 │   └── ui-ux-pro-max/
-├── memory/
-│   ├── memory-init/
-│   ├── memory-load/
-│   ├── memory-save/
-│   ├── migration-context/
-│   ├── project-memory-hub/
-│   └── repo-search/
-├── orchestration/
-│   ├── stardrifter-orchestration/
-│   └── taskplane/
 ├── search-visibility/
 │   ├── geo/
 │   └── seo/
@@ -89,28 +79,6 @@ skills/
 | `frontend-logic-design` | 审查信息架构、导航层级、容器选型、交互一致性和页面逻辑是否合理。 |
 | `ui-ux-pro-max` | 提供更完整的 UI/UX 设计与实现能力，包括风格、字体、配色、动效、布局和组件体验。 |
 
-### `memory`
-
-这一类负责项目记忆、项目检索和迁移上下文，是“先理解再执行”的基础设施。
-
-| Skill | 作用 |
-| --- | --- |
-| `memory-init` | 在新项目或结构变化后初始化项目记忆。 |
-| `memory-load` | 在分析前加载已有项目记忆，减少重复探索。 |
-| `memory-save` | 在开发完成后把稳定知识写回记忆系统。 |
-| `migration-context` | 处理旧系统到新系统的迁移映射、保留与重构边界判断。 |
-| `project-memory-hub` | 项目记忆主入口，负责分析前读取、分析中校验、开发后回写。 |
-| `repo-search` | 用于仓库级语义检索、实现定位、测试发现和影响范围分析。 |
-
-### `orchestration`
-
-这一类负责长流程、多任务和控制面编排。
-
-| Skill | 作用 |
-| --- | --- |
-| `stardrifter-orchestration` | 面向 `stardrifter-orchestration-mvp` 控制面仓库的专用操作、诊断和恢复。 |
-| `taskplane` | 使用 Taskplane 作为长任务控制面，处理任务执行、恢复、重规划和验证。 |
-
 ### `search-visibility`
 
 这一类负责网站在搜索引擎、AI 搜索和答案引擎中的可见性分析、优化和交付。GEO 在这个仓库里已经收敛为单一 `geo` 入口，审计、引用性、爬虫、报告等能力都通过 `geo` 内部组件完成，不再维护独立的 `geo-*` 顶层 skill。
@@ -138,4 +106,6 @@ skills/
 ## 仓库约定
 
 - Git 仓库中只保留 `README.md` 和 `skills/`
+- `memory` 类 skills 属于 ContextAtlas 配套能力，不放进这个仓库
+- `orchestration` 类 skills 属于控制面/编排配套能力，不放进这个仓库
 - 其它同步脚本、索引文件、临时说明文档仅作为本地辅助文件，不进入仓库
