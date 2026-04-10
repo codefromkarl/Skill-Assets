@@ -1,0 +1,4 @@
+interface:
+  display_name: "Remote SSH Control"
+  short_description: "通过SSH远程执行命令并支持多跳批量无交互自动化运维流程"
+  default_prompt: "使用SSH远程执行命令并返回结果，优先无交互、可复现和可诊断命令。"

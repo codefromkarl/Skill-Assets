@@ -1,0 +1,4 @@
+interface:
+  display_name: "README Bilingual Author"
+  short_description: "Write repo README in two languages"
+  default_prompt: "Use $readme-bilingual-author to write or improve this repository's README and its English/Chinese counterpart from the actual codebase."

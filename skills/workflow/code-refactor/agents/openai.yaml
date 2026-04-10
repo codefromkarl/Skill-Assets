@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Refactor"
+  short_description: "用于低风险增量重构、技术债治理与遗留代码现代化的系统工作流"
+  default_prompt: "使用 $code-refactor 对当前代码做低风险、可验证的系统性重构，并优先补齐测试、指标和回滚策略。"
