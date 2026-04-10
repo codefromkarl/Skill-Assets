@@ -2,7 +2,10 @@
 
 这是我的个人 skills 仓库，用来统一管理日常在 `~/.claude` 和 `~/.codex` 中长期使用的第一方 skills。
 
-仓库内部按类型分类存放，方便维护、扩展和查找；部署时再扁平同步回本地 skills 目录。
+这个仓库本身只保留两类内容：
+
+- `README.md`：说明 skills 的分类和作用
+- `skills/`：实际的 skill 目录与资源文件
 
 ## 目录结构
 
@@ -132,32 +135,7 @@ skills/
 | `test-driven-development` | 在功能开发和 bugfix 前建立 TDD 工作方式。 |
 | `verification-before-completion` | 在宣称完成前强制进行验证，避免无证据完成。 |
 
-## 使用方式
+## 仓库约定
 
-### 同步本机 skills 到仓库
-
-```bash
-./sync-skills.sh
-```
-
-### 从仓库部署到本机
-
-```bash
-./deploy-skills.sh
-```
-
-### 重新生成索引
-
-```bash
-python3 generate-index.py
-```
-
-## 相关文件
-
-| 文件 | 作用 |
-| --- | --- |
-| `README.md` | 仓库说明、技能分类和目录结构。 |
-| `SKILLS_INDEX.md` | 自动生成的技能索引。 |
-| `sync-skills.sh` | 从本机同步 skills 到仓库。 |
-| `deploy-skills.sh` | 从仓库部署 skills 到本机。 |
-| `generate-index.py` | 生成技能索引文件。 |
+- Git 仓库中只保留 `README.md` 和 `skills/`
+- 其它同步脚本、索引文件、临时说明文档仅作为本地辅助文件，不进入仓库
