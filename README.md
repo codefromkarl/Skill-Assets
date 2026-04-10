@@ -34,20 +34,6 @@ skills/
 │   └── taskplane/
 ├── search-visibility/
 │   ├── geo/
-│   ├── geo-audit/
-│   ├── geo-brand-mentions/
-│   ├── geo-citability/
-│   ├── geo-compare/
-│   ├── geo-content/
-│   ├── geo-crawlers/
-│   ├── geo-llmstxt/
-│   ├── geo-platform-optimizer/
-│   ├── geo-proposal/
-│   ├── geo-prospect/
-│   ├── geo-report/
-│   ├── geo-report-pdf/
-│   ├── geo-schema/
-│   ├── geo-technical/
 │   └── seo/
 └── workflow/
     ├── code-refactor/
@@ -124,25 +110,11 @@ skills/
 
 ### `search-visibility`
 
-这一类负责网站在搜索引擎、AI 搜索和答案引擎中的可见性分析、优化和交付。
+这一类负责网站在搜索引擎、AI 搜索和答案引擎中的可见性分析、优化和交付。GEO 在这个仓库里已经收敛为单一 `geo` 入口，审计、引用性、爬虫、报告等能力都通过 `geo` 内部组件完成，不再维护独立的 `geo-*` 顶层 skill。
 
 | Skill | 作用 |
 | --- | --- |
-| `geo` | GEO 总入口，负责 AI 搜索可见性分析与整体编排。 |
-| `geo-audit` | 对网站进行完整 GEO 审计，输出分数、问题和行动建议。 |
-| `geo-brand-mentions` | 分析品牌在 Reddit、YouTube 等平台上的提及和权威度。 |
-| `geo-citability` | 评估页面内容是否容易被 AI 引用，并给出改写建议。 |
-| `geo-compare` | 对比两次 GEO 审计结果，生成阶段性进展报告。 |
-| `geo-content` | 评估内容质量、E-E-A-T 和 AI 引用友好度。 |
-| `geo-crawlers` | 检查 AI crawler 的访问权限和抓取限制。 |
-| `geo-llmstxt` | 分析、校验或生成 `llms.txt`。 |
-| `geo-platform-optimizer` | 针对 ChatGPT、Perplexity、Gemini、Google AI Overviews 等平台分别优化。 |
-| `geo-proposal` | 基于审计结果生成客户提案。 |
-| `geo-prospect` | 管理 GEO 业务的潜在客户和销售流程。 |
-| `geo-report` | 生成面向客户交付的 GEO 报告。 |
-| `geo-report-pdf` | 将 GEO 审计结果输出为 PDF 报告。 |
-| `geo-schema` | 检测、验证和生成适合 AI 可发现性的结构化数据。 |
-| `geo-technical` | 从技术 SEO/GEO 角度检查性能、抓取、索引、SSR 和安全等基础项。 |
+| `geo` | GEO 总入口，统一覆盖审计、引用性分析、AI crawler 检查、`llms.txt`、平台优化、Schema、技术检查、客户报告和 prospect/proposal/compare 等流程。 |
 | `seo` | 传统 SEO 总入口，覆盖技术 SEO、内容、结构化数据、页面与仓库 SEO。 |
 
 ### `workflow`

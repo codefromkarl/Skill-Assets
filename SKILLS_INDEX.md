@@ -1,5 +1,5 @@
 # Skills 索引
-> 最后更新: 2026-04-10 10:04:56
+> 最后更新: 2026-04-10 10:16:14
 
 ## 概览
 本文档按分类列出仓库内的所有第一方 skills，并给出描述、路径和文件规模。
@@ -216,146 +216,6 @@ GEO-first SEO analysis tool. Optimizes websites for AI-powered search engines (C
 
 ---
 
-### geo-audit
-
-Full website GEO+SEO audit with parallel subagent delegation. Orchestrates a comprehensive Generative Engine Optimization audit across AI citability, platform analysis, technical infrastructure, content quality, and schema markup. Produces a composite GEO Score (0-100) with prioritized action plan.
-
-**路径**: `skills/search-visibility/geo-audit/`
-
-**文件数**: 1
-
----
-
-### geo-brand-mentions
-
-Brand mention and authority scanner for AI visibility. Analyzes brand presence across platforms that AI models rely on for entity recognition and citation decisions. Produces a Brand Authority Score (0-100) with platform-specific recommendations.
-
-**路径**: `skills/search-visibility/geo-brand-mentions/`
-
-**文件数**: 1
-
----
-
-### geo-citability
-
-AI citability scoring and optimization. Analyzes web page content to determine how likely AI systems (ChatGPT, Claude, Perplexity, Gemini) are to cite or quote passages from the page. Provides a citability score (0-100) with specific rewrite suggestions.
-
-**路径**: `skills/search-visibility/geo-citability/`
-
-**文件数**: 1
-
----
-
-### geo-compare
-
-Monthly delta tracking and progress reporting for GEO clients. Compares two GEO audits (baseline vs. current), calculates score improvements across all categories, tracks action item completion, and generates a "here's your progress" client report. Use when user says "compare", "delta", "monthly report", "progress", "confronta", "progressi", "report mensile", or when running a monthly client check-in.
-
-**路径**: `skills/search-visibility/geo-compare/`
-
-**文件数**: 1
-
----
-
-### geo-content
-
-Content quality and E-E-A-T assessment for AI citability — evaluate experience, expertise, authoritativeness, trustworthiness, and content structure
-
-**路径**: `skills/search-visibility/geo-content/`
-
-**文件数**: 1
-
----
-
-### geo-crawlers
-
-AI crawler access analysis. Checks robots.txt, meta tags, and HTTP headers to determine which AI crawlers can access the site. Provides a complete access map and recommendations for maximizing AI visibility while maintaining appropriate control.
-
-**路径**: `skills/search-visibility/geo-crawlers/`
-
-**文件数**: 1
-
----
-
-### geo-llmstxt
-
-Analyzes and generates llms.txt files -- the emerging standard for helping AI systems understand website structure and content. Can validate existing llms.txt files or generate new ones from scratch by crawling the site.
-
-**路径**: `skills/search-visibility/geo-llmstxt/`
-
-**文件数**: 1
-
----
-
-### geo-platform-optimizer
-
-Platform-specific AI search optimization — audit and optimize for Google AI Overviews, ChatGPT, Perplexity, Gemini, and Bing Copilot individually
-
-**路径**: `skills/search-visibility/geo-platform-optimizer/`
-
-**文件数**: 1
-
----
-
-### geo-proposal
-
-Auto-generate a professional, client-ready GEO service proposal from audit data. Creates a full proposal in markdown and PDF including executive summary, findings, recommended service packages (Basic/Standard/Premium), pricing, timeline, and terms. Use when user says "proposal", "proposta", "offerta", "preventivo", "generate proposal", or after completing a GEO audit for a prospect.
-
-**路径**: `skills/search-visibility/geo-proposal/`
-
-**文件数**: 1
-
----
-
-### geo-prospect
-
-CRM-lite for managing GEO agency prospects and clients. Track leads through the full sales pipeline: Lead → Qualified → Proposal Sent → Won → Lost. Store audit history, notes, deal values, and generate pipeline summaries. Use when user says "prospect", "lead", "client", "pipeline", "crm", "nuovo prospect", "aggiungi cliente", or when managing the business side of GEO services.
-
-**路径**: `skills/search-visibility/geo-prospect/`
-
-**文件数**: 1
-
----
-
-### geo-report
-
-Generate a professional, client-facing GEO report combining all audit results into a single deliverable with scores, findings, and prioritized actions
-
-**路径**: `skills/search-visibility/geo-report/`
-
-**文件数**: 1
-
----
-
-### geo-report-pdf
-
-Generate a professional PDF report from GEO audit data using ReportLab. Creates a polished, client-ready PDF with score gauges, bar charts, platform readiness visualizations, color-coded tables, and prioritized action plans.
-
-**路径**: `skills/search-visibility/geo-report-pdf/`
-
-**文件数**: 1
-
----
-
-### geo-schema
-
-Schema.org structured data audit and generation optimized for AI discoverability — detect, validate, and generate JSON-LD markup
-
-**路径**: `skills/search-visibility/geo-schema/`
-
-**文件数**: 1
-
----
-
-### geo-technical
-
-Technical SEO audit with GEO-specific checks — crawlability, indexability, security, performance, SSR, and AI crawler access
-
-**路径**: `skills/search-visibility/geo-technical/`
-
-**文件数**: 1
-
----
-
 ### seo
 
 Deterministic LLM-first SEO audits for websites, blog posts, and GitHub repositories. Use this when the user asks to "perform SEO analysis", "run SEO audit", "analyze SEO", "check technical SEO", "review schema", "Core Web Vitals", "E-E-A-T", "hreflang", "GEO", "AEO", or GitHub repository SEO optimization. For full/page/repo audits, run bundled scripts for evidence and return prioritized, confidence-labeled fixes.
@@ -453,5 +313,5 @@ Use when about to claim work is complete, fixed, or passing, before committing o
 ## 统计信息
 
 - **分类数**: 8
-- **Skills 总数**: 42
-- **总文件数**: 302
+- **Skills 总数**: 28
+- **总文件数**: 288

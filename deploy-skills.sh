@@ -10,6 +10,23 @@ TARGETS=(
     "$HOME/.codex/skills"
 )
 
+RETIRED_GEO_SKILLS=(
+    "geo-audit"
+    "geo-brand-mentions"
+    "geo-citability"
+    "geo-compare"
+    "geo-content"
+    "geo-crawlers"
+    "geo-llmstxt"
+    "geo-platform-optimizer"
+    "geo-proposal"
+    "geo-prospect"
+    "geo-report"
+    "geo-report-pdf"
+    "geo-schema"
+    "geo-technical"
+)
+
 collect_skill_dirs() {
     find "$SKILLS_SRC" -mindepth 2 -maxdepth 2 -type d | while read -r dir; do
         if [ -f "$dir/SKILL.md" ]; then
@@ -33,6 +50,13 @@ for target in "${TARGETS[@]}"; do
     mkdir -p "$target"
     echo ""
     echo "部署到: $target"
+
+    for retired_skill in "${RETIRED_GEO_SKILLS[@]}"; do
+        if [ -d "$target/$retired_skill" ]; then
+            rm -rf "$target/$retired_skill"
+            echo "  - 清理退役 skill: $retired_skill"
+        fi
+    done
 
     for skill_dir in "${SKILL_DIRS[@]}"; do
         skill_name="$(basename "$skill_dir")"

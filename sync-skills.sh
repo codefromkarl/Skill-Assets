@@ -13,6 +13,19 @@ SOURCE_ROOTS=(
     "$HOME/.config/claude-code/skills"
 )
 
+should_skip_sync() {
+    local skill_name="$1"
+
+    case "$skill_name" in
+        geo-*)
+            return 0
+            ;;
+        *)
+            return 1
+            ;;
+    esac
+}
+
 resolve_dest() {
     local skill_name="$1"
     local existing
@@ -45,6 +58,11 @@ for src in "${SOURCE_ROOTS[@]}"; do
 
     while IFS= read -r skill_dir; do
         skill_name="$(basename "$skill_dir")"
+
+        if should_skip_sync "$skill_name"; then
+            echo "  - 跳过 $skill_name（GEO 子 skill 已收敛为单一 geo 入口）"
+            continue
+        fi
 
         if [ -n "${synced[$skill_name]:-}" ]; then
             continue
